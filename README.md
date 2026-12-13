@@ -412,6 +412,7 @@ minion-agents agents --expanded                    # every agent with the comman
   | `claude` | Claude Code | tool lists: what it may use, and what it may never use |
   | `opencode` | OpenCode | its permission settings, passed through `env` (not on Windows); shell commands in an edit task are not held to the task's folder |
   | `hermes` | Hermes Agent | its toolsets: `file` and `web` for read tasks, plus `terminal` for edit tasks. Hermes has no read-only file toolset, so a read task can still write files; hold it with a Hermes `pre_tool_call` hook that blocks `write_file` and `patch`. A wrapper around the command does not help, because Hermes runs its tools in a background process the dispatcher did not start. The terminal in an edit task is not held to the task's folder |
+  | `pi` | Pi coding agent | its tool allowlist: `read`, `grep`, `find` and `ls`, plus `edit`, `write` and `bash` for edit tasks. The list also covers extension tools, so name any you need. `bash` in an edit task is not held to the task's folder |
 
   A preset is a starting point. Read what it wrote with `agents --expanded`, and
   check it against the version of the program you have: these programs change
@@ -682,7 +683,7 @@ to catch unused imports and common bugs.
 [`skills/minion-agents/SKILL.md`](skills/minion-agents/SKILL.md) is a ready-made skill for any
 agent that may use the board. It covers what to do when the dispatcher started it, how to take
 and finish a task by hand, how to hand work on, and the rules. It uses the common `SKILL.md`
-format, so the same file works for Claude Code, Codex, OpenCode and Hermes. Replace the example
+format, so the same file works for Claude Code, Codex, OpenCode, Hermes and Pi. Replace the example
 names with the names in your `agents.json`, then copy the folder to where your agent looks for
 skills:
 
@@ -693,6 +694,7 @@ skills:
 | OpenCode (its own folder) | `~/.config/opencode/skills/minion-agents/` |
 | Codex (its own folder) | `~/.codex/skills/minion-agents/` |
 | Hermes | `~/.hermes/skills/<category>/minion-agents/`, for example `autonomous-ai-agents` |
+| Pi | `~/.pi/agent/skills/minion-agents/` |
 
 ```bash
 mkdir -p ~/.agents/skills ~/.claude/skills
