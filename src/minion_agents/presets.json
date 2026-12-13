@@ -202,5 +202,25 @@
       ],
       "reply": "stdout"
     }
+  },
+  "pi": {
+    "about": "Pi coding agent. Limits are tool allowlists, chosen with --tools: read tasks get read, grep, find and ls, edit tasks add edit, write and bash. The allowlist also covers extension tools, so extension tools you rely on must be named too. bash in an edit task is not held to the task's folder. Uses your default Pi provider and model; add --model to choose one. The prompt goes on standard input. --no-session keeps runs out of your session list, so there is no session resume.",
+    "agent": {
+      "cmd": [
+        "pi",
+        "-p",
+        "--no-session",
+        "--tools",
+        "read,grep,find,ls"
+      ],
+      "cmd_edit": [
+        "pi",
+        "-p",
+        "--no-session",
+        "--tools",
+        "read,grep,find,ls,edit,write,bash"
+      ],
+      "reply": "stdout"
+    }
   }
 }
